@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0-windows</TargetFramework>
+		<UseWPF>true</UseWPF>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="Unbroken.LaunchBox.Plugins">
+			<HintPath>D:\LaunchBox\Core\Unbroken.LaunchBox.Plugins.dll</HintPath>
+		</Reference>
+		<Reference Include="LaunchBox">
+			<HintPath>D:\LaunchBox\Core\LaunchBox.dll</HintPath>
+		</Reference>
+		<Reference Include="Unbroken.LaunchBox">
+			<HintPath>D:\LaunchBox\Core\Unbroken.LaunchBox.dll</HintPath>
+		</Reference>
+		<Reference Include="Unbroken.LaunchBox.Windows">
+			<HintPath>D:\LaunchBox\Core\Unbroken.LaunchBox.Windows.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+
+	<Target Name="CopyBuildOutputToLaunchBoxPlugins" AfterTargets="Build">
+		<ItemGroup>
+			<PluginFiles Include="$(TargetDir)Skyhoshi.Launchbox.*" Exclude="$(TargetDir)Unbroken.LaunchBox.*.*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(PluginFiles)" DestinationFolder="D:\LaunchBox\Plugins\" SkipUnchangedFiles="true" />
+	</Target>
+
+</Project>

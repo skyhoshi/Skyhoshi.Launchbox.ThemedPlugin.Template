@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "Skyhoshi.Launchbox.AuditExport": {
+      "commandName": "Project",
+      "commandLineArgs": "D:\\LaunchBox\\LaunchBox.exe",
+      "workingDirectory": "D:\\LaunchBox"
+    }
+  }
+}
